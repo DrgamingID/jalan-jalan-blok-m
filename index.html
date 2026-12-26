@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jalan-jalan ke Blok M, yuk?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="fx" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+
+  <main>
+    <section class="screen active" id="ask">
+      <div class="mascot" data-pose="hello"></div>
+      <p class="badge">Senin, 28 Desember</p>
+      <h1>Jalan-jalan ke Blok M, yuk?</h1>
+      <p class="sub">Colek dulu kucingnya kalau masih mikir.</p>
+      <div class="choices">
+        <button class="btn" id="yes">Ayo! 🐾</button>
+        <button class="btn no" id="no">Nggak</button>
+      </div>
+    </section>
+
+    <section class="screen" id="yay">
+      <div class="mascot" data-pose="happy"></div>
+      <h2>Asik, jadi ya!</h2>
+      <p class="sub">Sekarang kamu yang atur. Aku tinggal ngikut (dan jajan).</p>
+      <button class="btn late" data-go="time">Atur rencananya →</button>
+    </section>
+
+    <section class="screen" id="time">
+      <div class="mascot small" data-pose="calendar"></div>
+      <h2>Berangkat jam berapa?</h2>
+      <div class="card">
+        <output class="clock" id="clock" for="slider">10:00</output>
+        <p class="sub" id="clock-note" aria-live="polite"></p>
+        <input type="range" id="slider" min="480" max="960" step="15" value="600" aria-label="Jam berangkat">
+        <div class="range-ends"><span>08:00</span><span>16:00</span></div>
+      </div>
+      <button class="btn" data-go="ride">Jam segini aja →</button>
+    </section>
+
+    <section class="screen" id="ride">
+      <div class="mascot small" data-pose="hello"></div>
+      <h2>Ke sananya naik apa?</h2>
+      <div class="list single" id="rides" role="group" aria-label="Kendaraan"></div>
+      <button class="btn" data-go="food" id="ride-next" disabled>Gas →</button>
+      <button class="back" data-go="time">← ganti jam</button>
+    </section>
+
+    <section class="screen" id="food">
+      <div class="mascot small" data-pose="hungry"></div>
+      <h2>Makan apa kita?</h2>
+      <p class="sub">Isi tiap waktu makan, pilih atau ketik sendiri. Mau borong juga boleh.</p>
+      <div id="meals"></div>
+      <p class="fine">Harga kisaran per orang dari artikel dan ulasan online, bisa sudah berubah.</p>
+      <button class="btn" data-go="photo" id="food-next" disabled>Kenyang, lanjut →</button>
+      <button class="back" data-go="ride">← ganti kendaraan</button>
+    </section>
+
+    <section class="screen" id="photo">
+      <div class="mascot small" data-pose="camera"></div>
+      <h2>Mampir photobooth, mau?</h2>
+      <p class="sub">Biar ada yang bisa ditempel di casing HP.</p>
+      <div class="list" id="photos" role="group" aria-label="Photobooth"></div>
+      <label for="photo-own">Atau tulis sendiri maumu</label>
+      <input type="text" id="photo-own" maxlength="120" placeholder="misal: mau, tapi aku pilih framenya">
+      <p class="fine">Pilihan tempat: Photomatics (Melawai), Fotohokkie (Blok M Plaza), Photoism (Blok M Square).</p>
+      <button class="btn" data-go="film" id="photo-next" disabled>Lanjut →</button>
+      <button class="back" data-go="food">← ganti makanan</button>
+    </section>
+
+    <section class="screen" id="film">
+      <div class="mascot small" data-pose="happy"></div>
+      <h2>Nonton apa?</h2>
+      <p class="notice">Jadwal tanggal 28 belum dirilis bioskop. Jam di bawah ini jadwal Sabtu, 26 Desember, buat gambaran aja. Nanti kita cek lagi sebelum beli tiket.</p>
+      <div class="list" id="films" role="group" aria-label="Film"></div>
+      <label for="film-own">Punya pilihan lain? (boleh dikosongin)</label>
+      <input type="text" id="film-own" maxlength="120" placeholder="judul film, atau kegiatan lain">
+      <button class="btn" id="finish">Kirim jawabanku →</button>
+      <button class="back" data-go="photo">← ganti photobooth</button>
+    </section>
+
+    <section class="screen" id="done">
+      <div class="mascot" data-pose="happy"></div>
+      <h2>Maaciii udah ngisii sampai akhir ^^</h2>
+      <p class="sub" id="status" role="status"></p>
+      <div id="retry-box" hidden>
+        <button class="btn" id="retry">Kirim ulang</button>
+        <button class="back" id="copy">Salin jawaban, kirim lewat chat</button>
+      </div>
+
+      <button class="gift" id="gift" type="button">
+        <span class="box">🎁</span>
+        <strong>Ada titipan dari kucing</strong>
+        <span>tap buat buka</span>
+      </button>
+      <figure class="qr" id="qr" hidden>
+        <div class="paws" aria-hidden="true"><i></i><i></i></div>
+        <img src="qr-code.png" alt="Kode QR ShopeePay" width="510" height="511">
+        <figcaption>QR ShopeePay</figcaption>
+        <a class="back" href="qr-code.png" download>Simpan gambarnya</a>
+      </figure>
+
+      <button class="back" data-go="time">← ubah jawaban</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
